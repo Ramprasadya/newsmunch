@@ -1,6 +1,7 @@
 import type { Article } from "./types"
 import type { CategorySlug } from "./data"
 import { getDb } from "./mongodb"
+import { revalidatePath } from "next/cache"
 
 const COLLECTION = "articles"
 
@@ -137,6 +138,7 @@ export async function updateArticle(id: string, patch: Partial<Article>): Promis
 
   await db.collection<Article>(COLLECTION).updateOne({ id }, { $set: toSet })
   const updated = await db.collection<Article>(COLLECTION).findOne({ id })
+  revalidatePath("/")
   return updated || undefined
 }
 
