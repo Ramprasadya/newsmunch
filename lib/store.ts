@@ -85,6 +85,7 @@ export async function getAllArticles(): Promise<Article[]> {
   await ensureIndexes()
   await ensureSeed()
   const db = await getDb()
+  revalidatePath("/")
   return db.collection<Article>(COLLECTION).find({}).sort({ createdAt: -1 }).toArray()
 }
 
